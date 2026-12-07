@@ -279,6 +279,20 @@ export function SkillBadgeIcon({ skill }: SkillBadgeIconProps) {
         </svg>
       );
 
+    case "Tkinter":
+      return (
+        <span className="inline-flex h-4 px-1 items-center justify-center rounded bg-[#3776AB] text-[9px] font-bold text-[#FFD43B]">
+          Tk
+        </span>
+      );
+
+    case "scikit-learn":
+      return (
+        <span className="inline-flex h-4 px-1 items-center justify-center rounded bg-[#F7931E] text-[9px] font-extrabold text-zinc-950">
+          sk
+        </span>
+      );
+
     default:
       return null;
   }

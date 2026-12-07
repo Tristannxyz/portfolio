@@ -91,7 +91,9 @@ export function ContactSection() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as GuestbookComment[];
+        const parsed = (JSON.parse(saved) as GuestbookComment[]).filter(
+          (c) => c.name !== "QA Tester"
+        );
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch {
@@ -102,6 +104,17 @@ export function ContactSection() {
 
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   useEffect(() => {
     try {
@@ -247,16 +260,61 @@ export function ContactSection() {
 
             {/* Find Me Social Card */}
             <div className="bento-card-shadow rounded-[24px] border border-zinc-200/70 bg-white p-6 sm:p-10">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl sm:text-2xl font-bold text-zinc-900">
-                  Find Me
-                </h3>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="text-xs font-medium text-[#2c67ed] hover:underline"
+              <h3 className="text-xl sm:text-2xl font-bold text-zinc-900">
+                Find Me
+              </h3>
+
+              {/* Highlighted Dark-Navy Email Banner with Copy Button */}
+              <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[#2c67ed]/30 bg-gradient-to-r from-[#0a1333] via-[#0d1942] to-[#0a1333] px-4 py-3.5 shadow-[0_8px_24px_rgba(10,19,51,0.18)]">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M22 6.5V17.5C22 18.6 21.1 19.5 20 19.5H17.5V10.4L12 14.5L6.5 10.4V19.5H4C2.9 19.5 2 18.6 2 17.5V6.5C2 5.1 3.5 4.3 4.7 5.1L6.5 6.4L12 10.5L17.5 6.4L19.3 5.1C20.5 4.3 22 5.1 22 6.5Z"
+                        fill="#EA4335"
+                      />
+                      <path
+                        d="M2 8.2V17.5C2 18.6 2.9 19.5 4 19.5H6.5V10.4L2 7V8.2Z"
+                        fill="#4285F4"
+                      />
+                      <path
+                        d="M22 8.2V17.5C22 18.6 21.1 19.5 20 19.5H17.5V10.4L22 7V8.2Z"
+                        fill="#34A853"
+                      />
+                      <path
+                        d="M17.5 6.4V10.4L22 7V6.5C22 5.1 20.5 4.3 19.3 5.1L17.5 6.4Z"
+                        fill="#FBBC05"
+                      />
+                      <path
+                        d="M6.5 6.4V10.4L2 7V6.5C2 5.1 3.5 4.3 4.7 5.1L6.5 6.4Z"
+                        fill="#C5221F"
+                      />
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                      EMAIL
+                    </p>
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="block truncate text-sm sm:text-base font-semibold text-[#3c84f6] hover:underline"
+                    >
+                      {personalInfo.email}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="shrink-0 cursor-pointer rounded-xl bg-[#2c67ed] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#3c84f6]"
                 >
-                  {personalInfo.email}
-                </a>
+                  {copiedEmail ? "Copied!" : "Copy"}
+                </button>
               </div>
 
               <div className="mt-4 divide-y divide-zinc-200/80">

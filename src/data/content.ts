@@ -21,6 +21,7 @@ export interface PortfolioItem {
   description: string;
   tags: string[];
   year: string;
+  imageUrl?: string;
   link?: string;
   repoUrl?: string;
   accentGradient: string;
@@ -67,7 +68,7 @@ export const personalInfo = {
   yearLevel: "3rd Year BS Computer Science",
   email: "mabiscaytristan@gmail.com",
   /** Replace with "/resume.pdf" once you add your CV to the public/ folder */
-  cvUrl: "#Contact",
+  cvUrl: "/Tristan_John_Mabiscay_CV.pdf",
   /** Optional portrait image paths inside /public/images/ */
   portraitUrl: "/images/portrait.png",
   altPortraitUrl: "",
@@ -148,70 +149,157 @@ export const skillCategories: SkillCategory[] = [
  */
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: "proj-1",
-    title: "Project Slot 01 — Coming Soon",
+    id: "proj-noteguard",
+    title: "NoteGuard — Philippine Banknote Authenticity Classifier",
     category: "projects",
     description:
-      "Placeholder for your upcoming web or software project. Add your title, summary, tech stack, and live link in src/data/content.ts.",
-    tags: ["React.js", "Tailwind CSS", "TypeScript"],
+      "A machine learning web application that detects counterfeit Philippine Peso banknotes and identifies denominations in real time. Built with Python, Flask, and scikit-learn, it combines 2D Discrete Wavelet Transform (DWT) texture analysis and RGB colorimetry with a Random Forest classifier (90.52% accuracy, 90.60% F1-score), paired with an interactive BSP FEEL • LOOK • TILT verification checklist and model analytics dashboard.",
+    tags: ["HTML", "CSS", "Python", "JavaScript"],
     year: "2026",
-    accentGradient: "from-[#2c67ed] via-[#3c84f6] to-[#60a5fa]",
-    isPlaceholder: true,
+    imageUrl: "/images/noteguard.jpg",
+    repoUrl: "https://github.com/Tristannxyz/BankNote.git",
+    accentGradient: "from-[#0f172a] via-[#1e293b] to-[#f59e0b]",
   },
   {
-    id: "proj-2",
-    title: "Project Slot 02 — Coming Soon",
+    id: "proj-restinpills",
+    title: "RestInPills — Pharmacy Management & Analytics System",
     category: "projects",
     description:
-      "Placeholder for a full-stack or database-driven system built with PHP, MySQL, or Firebase.",
-    tags: ["PHP", "MySQL", "JavaScript"],
+      "A full-featured desktop pharmacy management application built with Python, Tkinter, and MySQL, combining daily Point of Sale (POS) and inventory operations with predictive machine learning. It features role-based access control, real-time low-stock and expiry tracking, and an integrated Knowledge Analysis Studio powered by scikit-learn to forecast product demand, project sales revenue, and identify slow-moving stock.",
+    tags: [
+      "Python",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "MySQL",
+      "Tkinter",
+      "scikit-learn",
+    ],
     year: "2026",
-    accentGradient: "from-[#0f172a] via-[#1e3a8a] to-[#2c67ed]",
-    isPlaceholder: true,
+    imageUrl: "/images/restinpills.jpg",
+    repoUrl: "https://github.com/Tristannxyz/Pharmacy_Store.git",
+    accentGradient: "from-[#059669] via-[#10b981] to-[#2c67ed]",
   },
   {
-    id: "proj-3",
-    title: "Project Slot 03 — Coming Soon",
-    category: "projects",
-    description:
-      "Placeholder for an object-oriented desktop or console application built in Java or C#.",
-    tags: ["Java", "OOP", "NetBeans IDE"],
-    year: "2025",
-    accentGradient: "from-[#059669] via-[#10b981] to-[#34d399]",
-    isPlaceholder: true,
-  },
-  {
-    id: "proj-4",
-    title: "Project Slot 04 — Coming Soon",
-    category: "projects",
-    description:
-      "Placeholder for a Python & Jupyter Notebook machine learning or data exploration project.",
-    tags: ["Python", "Jupyter Notebook", "ML"],
-    year: "2025",
-    accentGradient: "from-[#7c3aed] via-[#8b5cf6] to-[#ec4899]",
-    isPlaceholder: true,
-  },
-  {
-    id: "cert-1",
-    title: "Certificate Slot 01 — Coming Soon",
+    id: "cert-data-analytics",
+    title: "IT Specialist: Data Analytics — Certiport & Pearson",
     category: "certificates",
     description:
-      "Add your web development, programming, or university seminar certificates here.",
-    tags: ["Certification", "Web Dev"],
+      "Information Technology Specialist certification in Data Analytics awarded by Certiport, CertNexus, and Pearson (Nov 10, 2026).",
+    tags: ["Data Analytics", "Certiport", "Pearson"],
     year: "2026",
-    accentGradient: "from-[#2c67ed] to-[#10b981]",
-    isPlaceholder: true,
+    imageUrl: "/images/certs/cert-11.jpg",
+    accentGradient: "from-[#0284c7] to-[#2c67ed]",
   },
   {
-    id: "cert-2",
-    title: "Certificate Slot 02 — Coming Soon",
+    id: "cert-modern-ai",
+    title: "Introduction to Modern AI — Cisco Networking Academy",
     category: "certificates",
     description:
-      "Placeholder for database, Python, or Git & GitHub workshop completion certificates.",
-    tags: ["Workshop", "CS"],
-    year: "2025",
-    accentGradient: "from-[#1e293b] to-[#2c67ed]",
-    isPlaceholder: true,
+      "Completed Cisco Networking Academy's Introduction to Modern AI covering AI/ML fundamentals, LLMs, and multimodal prompting (Sep 15, 2026).",
+    tags: ["AI", "Machine Learning", "Cisco"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-08.jpg",
+    accentGradient: "from-[#059669] to-[#10b981]",
+  },
+  {
+    id: "cert-ai-foundations",
+    title: "AI Foundations — Simplilearn SkillUP",
+    category: "certificates",
+    description:
+      "Certificate of Completion for AI Foundations from Simplilearn SkillUP (Sep 15, 2026).",
+    tags: ["AI", "Simplilearn"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-05.jpg",
+    accentGradient: "from-[#1e3a8a] to-[#f59e0b]",
+  },
+  {
+    id: "cert-ai-future-trends",
+    title: "AI and Future Trends — Simplilearn SkillUP",
+    category: "certificates",
+    description:
+      "Certificate of Completion for AI and Future Trends Course from Simplilearn SkillUP (Sep 25, 2026).",
+    tags: ["AI", "Future Trends", "Simplilearn"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-04.jpg",
+    accentGradient: "from-[#1e3a8a] to-[#f59e0b]",
+  },
+  {
+    id: "cert-aws-ml",
+    title: "Planning a Machine Learning Project — AWS",
+    category: "certificates",
+    description:
+      "AWS Training & Certification Completion Certificate for Planning a Machine Learning Project (Aug 22, 2026).",
+    tags: ["Machine Learning", "AWS"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-01.jpg",
+    accentGradient: "from-[#0f172a] to-[#2c67ed]",
+  },
+  {
+    id: "cert-python-essentials",
+    title: "Python Essentials 1 — Cisco & Python Institute",
+    category: "certificates",
+    description:
+      "Statement of Achievement for completing Python Essentials 1 via Cisco Networking Academy & OpenEDG Python Institute (Sep 15, 2026).",
+    tags: ["Python", "Cisco"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-10.jpg",
+    accentGradient: "from-[#0284c7] to-[#1e3a8a]",
+  },
+  {
+    id: "cert-cybersecurity",
+    title: "Introduction to Cybersecurity — Cisco Networking Academy",
+    category: "certificates",
+    description:
+      "Certificate of Course Completion for Introduction to Cybersecurity from Cisco Networking Academy (Nov 13, 2026).",
+    tags: ["Cybersecurity", "Cisco"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-06.jpg",
+    accentGradient: "from-[#059669] to-[#0f172a]",
+  },
+  {
+    id: "cert-ethical-hacker",
+    title: "Ethical Hacker — Cisco Networking Academy",
+    category: "certificates",
+    description:
+      "Certificate of Course Completion for Ethical Hacker from Cisco Networking Academy (Nov 13, 2026).",
+    tags: ["Cybersecurity", "Ethical Hacking", "Cisco"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-09.jpg",
+    accentGradient: "from-[#0284c7] to-[#0f172a]",
+  },
+  {
+    id: "cert-networking-basics",
+    title: "Networking Basics — Cisco Networking Academy",
+    category: "certificates",
+    description:
+      "Certificate of Course Completion for Networking Basics from Cisco Networking Academy (Nov 13, 2026).",
+    tags: ["Networking", "Cisco"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-07.jpg",
+    accentGradient: "from-[#0284c7] to-[#1e293b]",
+  },
+  {
+    id: "cert-pm-fundamentals",
+    title: "Project Management Fundamentals — IBM SkillsBuild",
+    category: "certificates",
+    description:
+      "IBM SkillsBuild credential in Project Management Fundamentals (Nov 27, 2026).",
+    tags: ["Project Management", "IBM"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-03.jpg",
+    accentGradient: "from-[#1d4ed8] to-[#ec4899]",
+  },
+  {
+    id: "cert-agile-explorer",
+    title: "Agile Explorer — IBM SkillsBuild",
+    category: "certificates",
+    description:
+      "IBM SkillsBuild credential in Agile Explorer (Oct 4, 2026).",
+    tags: ["Agile", "IBM"],
+    year: "2026",
+    imageUrl: "/images/certs/cert-02.jpg",
+    accentGradient: "from-[#1e3a8a] to-[#0d9488]",
   },
   {
     id: "award-1",
