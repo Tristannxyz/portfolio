@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --col-bg: #050510;
+  --col-bg2: #07071a;
+  --col-dark: #030712;
+  --col-blue: #2c67ed;
+  --col-blue-light: #3c84f6;
+  --col-teal: #10b981;
+  --col-pink: #ec4899;
+  --col-white: #f0f0ff;
+  --col-muted: #c0c0dc;
+  --col-border: rgba(255, 255, 255, 0.08);
+  --font-display: "Verdana", Geneva, Tahoma, sans-serif;
+  --font-body: "Verdana", Geneva, Tahoma, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--col-bg);
+  color: var(--col-white);
+  scroll-behavior: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(44, 103, 237, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c67ed;
+}
+
+/* Glass folder micro-animations */
+@keyframes gf-drop {
+  0% {
+    transform: translateY(-8px) scale(0.96);
+    opacity: 0.7;
+  }
+  60% {
+    transform: translateY(2px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gf-bump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(2px) rotate(0.75deg);
+  }
+}
+
+@keyframes gf-roll {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+
+@keyframes gf-turn {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(14deg);
+  }
+}
+
+@keyframes ghost-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(44, 103, 237, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8px rgba(44, 103, 237, 0);
+  }
+}
+
+.animate-gf-drop {
+  animation: gf-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.group:hover .gf-bump-hover {
+  animation: gf-bump 0.5s ease-in-out;
+}
+
+.animate-ghost-float {
+  animation: ghost-float 2.4s ease-in-out infinite;
+}
+
+.animate-hint-pulse {
+  animation: hint-pulse 2.2s ease-in-out infinite;
+}
+
+/* Soft bento card shadow matching reference light mode */
+.bento-card-shadow {
+  box-shadow:
+    0px 2px 12px rgba(0, 0, 0, 0.05),
+    0px 12px 26px rgba(0, 0, 0, 0.08),
+    0px 24px 48px rgba(0, 0, 0, 0.04);
+}
