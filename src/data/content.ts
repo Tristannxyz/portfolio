@@ -397,7 +397,7 @@ export const initialComments: GuestbookComment[] = [
     id: "c-1",
     name: "Tristan John B. Mabiscay",
     message:
-      "Welcome to my portfolio! Feel free to leave a message or connect with me via the links on the left.",
+      "Welcome to my portfolio! Feel free to leave a comment or reach out through my social links.",
     createdAt: "Just now",
     avatarInitials: "TM",
   },
