@@ -105,7 +105,7 @@ export const skillCategories: SkillCategory[] = [
     id: "languages",
     title: "Programming languages",
     accent: "#2c67ed",
-    skills: ["Java", "Python", "JavaScript", "PHP", "C#", "SQL"],
+    skills: ["Java", "Python", "JavaScript", "C#", "SQL"],
   },
   {
     id: "databases",
@@ -128,6 +128,7 @@ export const skillCategories: SkillCategory[] = [
       "NetBeans IDE",
       "Git and GitHub",
       "Vercel",
+      "Web3Forms",
       "Jupyter Notebook",
     ],
   },

@@ -260,6 +260,24 @@ export function SkillBadgeIcon({ skill }: SkillBadgeIconProps) {
         </svg>
       );
 
+    case "Web3Forms":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+          <defs>
+            <linearGradient id="w3f-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#B8C4FF" />
+              <stop offset="100%" stopColor="#7C90F6" />
+            </linearGradient>
+          </defs>
+          {/* Top face */}
+          <polygon points="12,2.5 20.5,7.4 12,12.3 3.5,7.4" fill="url(#w3f-top)" />
+          {/* Left face */}
+          <polygon points="3.5,7.4 12,12.3 12,21.5 3.5,16.6" fill="#3D55E8" />
+          {/* Right face */}
+          <polygon points="12,12.3 20.5,7.4 20.5,16.6 12,21.5" fill="#2337D6" />
+        </svg>
+      );
+
     case "Jupyter Notebook":
       return (
         <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
