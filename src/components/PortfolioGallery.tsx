@@ -16,6 +16,7 @@ import {
 import { portfolioItems, type PortfolioItem } from "../data/content";
 import { SkillBadgeIcon } from "./SkillBadgeIcon";
 import { TopographicCanvas } from "./TopographicCanvas";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 interface PortfolioGalleryProps {
   activeTab: "projects" | "certificates" | "awards";
@@ -30,6 +31,8 @@ export function PortfolioGallery({
   activeTab,
   onTabChange,
 }: PortfolioGalleryProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useScrollReveal(sectionRef);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
   const [selectedCert, setSelectedCert] = useState<PortfolioItem | null>(null);
@@ -84,13 +87,17 @@ export function PortfolioGallery({
   return (
     <section
       id="Portfolio-Gallery"
+      ref={sectionRef}
       className="relative overflow-hidden bg-white px-[5%] lg:px-[10%] py-20 sm:py-28 text-zinc-950"
     >
       <TopographicCanvas mode="light" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header & Tab Switcher */}
-        <div className="mb-12 flex flex-col items-center justify-between gap-6 md:flex-row">
+        <div
+          data-reveal
+          className="mb-12 flex flex-col items-center justify-between gap-6 md:flex-row"
+        >
           <div>
             <h2 className="text-center md:text-left text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950">
               Portfolio
@@ -153,6 +160,7 @@ export function PortfolioGallery({
         {/* Horizontal Card Track */}
         <div
           ref={trackRef}
+          data-reveal
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-8 pt-2 scrollbar-none"
         >
           {filteredItems.map((item) =>

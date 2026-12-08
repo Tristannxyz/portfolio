@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -17,6 +17,7 @@ import {
   type GuestbookComment,
 } from "../data/content";
 import { TopographicCanvas } from "./TopographicCanvas";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const STORAGE_KEY = "tristan_portfolio_comments_v1";
 
@@ -82,6 +83,9 @@ function SocialBrandIcon({ id }: { id: string }) {
  * Right: Write a Comment card + Scrollable Comments feed
  */
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useScrollReveal(sectionRef);
+
   // Contact form state
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -223,16 +227,23 @@ export function ContactSection() {
   return (
     <section
       id="Contact"
+      ref={sectionRef}
       className="relative overflow-hidden bg-white px-[5%] lg:px-[10%] pt-16 sm:pt-24 pb-20 text-zinc-950"
     >
       <TopographicCanvas mode="light" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <h2 className="mb-12 sm:mb-16 text-center text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-zinc-950">
+        <h2
+          data-reveal
+          className="mb-12 sm:mb-16 text-center text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-zinc-950"
+        >
           Contact me
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div
+          data-reveal-group
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+        >
           {/* Left Column: Contact Form + Find Me Social Card */}
           <div className="lg:col-span-6 space-y-8">
             {/* Contact Form Card */}

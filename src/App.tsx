@@ -11,6 +11,7 @@ import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -19,10 +20,15 @@ export function App() {
   >("projects");
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
+
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
+      wheelMultiplier: 0.95,
     });
     lenisRef.current = lenis;
 
@@ -47,7 +53,11 @@ export function App() {
     if (!target) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0 });
+      lenisRef.current.scrollTo(target, {
+        offset: 0,
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }

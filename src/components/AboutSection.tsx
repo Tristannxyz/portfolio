@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   ArrowRight,
   Code2,
@@ -17,6 +18,7 @@ import {
 import { HeroPortraitReveal } from "./HeroPortraitReveal";
 import { SkillBadgeIcon } from "./SkillBadgeIcon";
 import { TopographicCanvas } from "./TopographicCanvas";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const categoryIcons: Record<string, LucideIcon> = {
   languages: Code2,
@@ -43,6 +45,8 @@ interface AboutSectionProps {
  * and 3 interactive Glass Folder cards.
  */
 export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useScrollReveal(sectionRef);
 
   const projectCount = portfolioItems.filter((i) => i.category === "projects").length;
   const certCount = portfolioItems.filter((i) => i.category === "certificates").length;
@@ -75,20 +79,24 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
   return (
     <section
       id="About"
+      ref={sectionRef}
       className="relative overflow-hidden bg-[#030712] px-[5%] lg:px-[10%] pt-16 sm:pt-20 pb-24 lg:pb-32 text-[#f0f0ff]"
     >
       <TopographicCanvas mode="dark" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Centered Section Heading */}
-        <div className="mb-12 sm:mb-16 text-center">
+        <div data-reveal className="mb-12 sm:mb-16 text-center">
           <h2 className="text-3xl sm:text-5xl lg:text-[60px] font-bold leading-tight tracking-tight text-[#f0f0ff]">
             About Me
           </h2>
         </div>
 
         {/* 3-Column Intro Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr_1fr] gap-10 lg:gap-8 items-center">
+        <div
+          data-reveal-group
+          className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr_1fr] gap-10 lg:gap-8 items-center"
+        >
           {/* Left Column: Greeting, Name, Tagline, View CV */}
           <div className="order-2 lg:order-1 space-y-4 text-center lg:text-left">
             <p className="text-xl sm:text-2xl font-bold text-[#2c67ed]">
@@ -146,6 +154,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
           {educationList.map((edu) => (
             <div
               key={edu.id}
+              data-reveal
               className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-2xl border border-white/10 bg-[#0b0f1e]/95 p-6 sm:p-7 transition-colors hover:border-white/20"
             >
               <div className="flex-1">
@@ -230,7 +239,10 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
           ))}
 
           {/* Technical Skills Asymmetric Bento Rows */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div
+            data-reveal-group
+            className="grid grid-cols-1 lg:grid-cols-12 gap-5"
+          >
             {skillCategories.map((category) => {
               const colSpanClass =
                 category.id === "languages" || category.id === "tools"
@@ -280,7 +292,10 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
         </div>
 
         {/* Interactive Frosted Glass Folder Cards */}
-        <div className="mt-20 flex gap-8 overflow-x-auto pb-4 pt-10 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible">
+        <div
+          data-reveal-group
+          className="mt-20 flex gap-8 overflow-x-auto pb-4 pt-10 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible"
+        >
           {folders.map((folder) => {
             const categoryItems = portfolioItems.filter(
               (item) => item.category === folder.id
