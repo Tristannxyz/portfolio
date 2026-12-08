@@ -266,7 +266,7 @@ export function HeroPortraitReveal({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[720/662] w-[280px] sm:w-[340px] cursor-none select-none overflow-hidden"
+      className="relative aspect-[720/662] w-[320px] sm:w-[400px] lg:w-[450px] cursor-none select-none overflow-hidden"
     >
       {/* Layer 1: Base Portrait (fades out inside spotlight so ears/hair don't show behind mask) */}
       <img

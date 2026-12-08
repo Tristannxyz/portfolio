@@ -88,9 +88,9 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
         </div>
 
         {/* 3-Column Intro Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr_1fr] gap-10 lg:gap-8 items-center">
           {/* Left Column: Greeting, Name, Tagline, View CV */}
-          <div className="order-2 lg:order-1 lg:col-span-4 space-y-4 text-center lg:text-left">
+          <div className="order-2 lg:order-1 space-y-4 text-center lg:text-left">
             <p className="text-xl sm:text-2xl font-bold text-[#2c67ed]">
               {personalInfo.greeting}
             </p>
@@ -114,7 +114,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
           </div>
 
           {/* Center Column: Borderless Portrait with Mouse-Following Spider-Man Spotlight */}
-          <div className="order-1 lg:order-2 lg:col-span-4 flex justify-center">
+          <div className="order-1 lg:order-2 flex justify-center">
             <HeroPortraitReveal
               baseSrc={personalInfo.aboutPortraitUrl || personalInfo.portraitUrl}
               suitSrc="/images/about-spiderman.png"
@@ -123,7 +123,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
           </div>
 
           {/* Right Column: Bio & View Projects */}
-          <div className="order-3 lg:col-span-4 space-y-5 text-center lg:text-left">
+          <div className="order-3 space-y-5 text-center lg:text-left">
             <p className="text-base sm:text-lg leading-relaxed text-[#c0c0dc]">
               {personalInfo.aboutMe}
             </p>
