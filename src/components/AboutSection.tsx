@@ -148,59 +148,67 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
               key={edu.id}
               className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-2xl border border-white/10 bg-[#0b0f1e]/95 p-6 sm:p-7 transition-colors hover:border-white/20"
             >
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-white/20 shadow-md">
-                  <img
-                    src="/images/lspu-logo.jpg"
-                    alt="Laguna State Polytechnic University logo"
-                    className="h-full w-full rounded-full object-cover"
-                  />
+              <div className="flex-1">
+                <div className="flex items-start gap-4">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-white/20 shadow-md">
+                    <img
+                      src="/images/lspu-logo.jpg"
+                      alt="Laguna State Polytechnic University logo"
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-xl sm:text-2xl font-bold leading-tight text-[#f0f0ff]">
+                      {edu.institution}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#3c84f6]">
+                      {edu.degree}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-xl sm:text-2xl font-bold leading-tight text-[#f0f0ff]">
-                    {edu.institution}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-[#3c84f6]">
-                    {edu.degree}
-                  </p>
 
-                  {/* Year Progress Timeline */}
-                  <ol
-                    aria-label="Academic progress"
-                    className="relative mt-6 grid max-w-sm grid-cols-4"
-                  >
-                    {/* Connector track */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-[12.5%] right-[12.5%] top-[9px] h-px bg-white/15"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-[12.5%] top-[9px] h-px w-1/2 bg-[#3c84f6]"
-                    />
-                    {educationTimeline.map((step) => (
-                      <li
-                        key={step.year}
-                        aria-current={step.state === "current" ? "step" : undefined}
-                        className="relative flex flex-col items-center text-center"
-                      >
-                        {step.state === "current" ? (
-                          <span className="relative z-10 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#ef4444] shadow-[0_0_0_6px_rgba(239,68,68,0.18)]" />
-                        ) : step.state === "done" ? (
-                          <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-[#3c84f6] bg-[#0b1020]" />
-                        ) : (
-                          <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-dashed border-white/50 bg-[#0b1020]" />
-                        )}
-                        <span className="mt-3 text-xs sm:text-sm font-bold text-[#f0f0ff]">
-                          {step.year}
+                {/* Year Progress Timeline */}
+                <ol
+                  aria-label="Academic progress"
+                  className="relative mx-auto mt-6 grid w-full max-w-sm grid-cols-4 lg:mx-0 lg:ml-16"
+                >
+                  {/* Connector track */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[12.5%] right-[12.5%] top-[9px] h-px bg-white/15"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[12.5%] top-[9px] h-px w-1/2 bg-[#3c84f6]"
+                  />
+                  {educationTimeline.map((step) => (
+                    <li
+                      key={step.year}
+                      aria-current={step.state === "current" ? "step" : undefined}
+                      className="relative flex flex-col items-center text-center"
+                    >
+                      {step.state === "current" ? (
+                        <span className="relative z-10 flex h-[18px] w-[18px] items-center justify-center">
+                          <span
+                            aria-hidden="true"
+                            className="animate-heartbeat-ring absolute inset-0 rounded-full bg-[#ef4444]/50"
+                          />
+                          <span className="animate-heartbeat relative h-[18px] w-[18px] rounded-full bg-[#ef4444] shadow-[0_0_0_6px_rgba(239,68,68,0.18)]" />
                         </span>
-                        <span className="text-[10px] sm:text-xs text-[#c0c0dc]/70">
-                          {step.label}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                      ) : step.state === "done" ? (
+                        <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-[#3c84f6] bg-[#0b1020]" />
+                      ) : (
+                        <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-dashed border-white/50 bg-[#0b1020]" />
+                      )}
+                      <span className="mt-3 text-xs sm:text-sm font-bold text-[#f0f0ff]">
+                        {step.year}
+                      </span>
+                      <span className="text-[10px] sm:text-xs text-[#c0c0dc]/70">
+                        {step.label}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
               <div className="lg:max-w-md space-y-2.5">

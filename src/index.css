@@ -127,6 +127,58 @@ html {
   animation: hint-pulse 2.2s ease-in-out infinite;
 }
 
+@keyframes heartbeat {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes heartbeat-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  14% {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+  28% {
+    transform: scale(1.25);
+    opacity: 0.4;
+  }
+  55%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-heartbeat-ring {
+  animation: heartbeat-ring 1.5s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat,
+  .animate-heartbeat-ring {
+    animation: none;
+  }
+}
+
 /* Soft bento card shadow matching reference light mode */
 .bento-card-shadow {
   box-shadow:
