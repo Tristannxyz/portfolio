@@ -16,10 +16,32 @@ import {
   socialLinks,
   type GuestbookComment,
 } from "../data/content";
+import {
+  addDoc,
+  collection,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+} from "firebase/firestore";
 import { TopographicCanvas } from "./TopographicCanvas";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { db } from "../lib/firebase";
 
-const STORAGE_KEY = "tristan_portfolio_comments_v1";
+function formatCommentDate(ms?: number): string {
+  if (!ms) return "Just now";
+  const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+  if (diffSec < 60) return "Just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  return new Date(ms).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 
 function SocialBrandIcon({ id }: { id: string }) {
   switch (id) {
@@ -94,24 +116,12 @@ export function ContactSection() {
   const [contactSent, setContactSent] = useState(false);
   const [contactError, setContactError] = useState<string | null>(null);
 
-  // Guestbook state
-  const [comments, setComments] = useState<GuestbookComment[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = (JSON.parse(saved) as GuestbookComment[]).filter(
-          (c) => c.name !== "QA Tester"
-        );
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return initialComments;
-  });
-
+  // Guestbook state (synced in real time with Firebase Firestore)
+  const [comments, setComments] = useState<GuestbookComment[]>(initialComments);
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
+  const [isSubmittingComment, setIsSubmittingComment] = useState(false);
+  const [commentError, setCommentError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -125,12 +135,37 @@ export function ContactSection() {
   };
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
-    } catch {
-      // ignore storage errors
-    }
-  }, [comments]);
+    const q = query(
+      collection(db, "comments"),
+      orderBy("createdAtMs", "desc")
+    );
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const liveComments: GuestbookComment[] = snapshot.docs.map((doc) => {
+          const data = doc.data() as {
+            name?: string;
+            message?: string;
+            avatarInitials?: string;
+            createdAtMs?: number;
+          };
+          return {
+            id: doc.id,
+            name: data.name ?? "Visitor",
+            message: data.message ?? "",
+            avatarInitials: data.avatarInitials ?? "V",
+            createdAt: formatCommentDate(data.createdAtMs),
+          };
+        });
+        setComments([...liveComments, ...initialComments]);
+      },
+      () => {
+        // Keep fallback initialComments if Firestore is unavailable
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
 
   const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -199,11 +234,14 @@ export function ContactSection() {
     }
   };
 
-  const handleCommentSubmit = (e: FormEvent) => {
+  const handleCommentSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!commentName.trim() || !commentText.trim()) return;
+    if (!commentName.trim() || !commentText.trim() || isSubmittingComment) {
+      return;
+    }
 
     const trimmedName = commentName.trim();
+    const trimmedMessage = commentText.trim();
     const initials = trimmedName
       .split(" ")
       .filter(Boolean)
@@ -211,17 +249,23 @@ export function ContactSection() {
       .map((part) => part[0]?.toUpperCase() ?? "")
       .join("");
 
-    const newComment: GuestbookComment = {
-      id: `c-${Date.now()}`,
-      name: trimmedName,
-      message: commentText.trim(),
-      createdAt: "Just now",
-      avatarInitials: initials || "G",
-    };
-
-    setComments((prev) => [newComment, ...prev]);
-    setCommentName("");
-    setCommentText("");
+    setIsSubmittingComment(true);
+    setCommentError(null);
+    try {
+      await addDoc(collection(db, "comments"), {
+        name: trimmedName,
+        message: trimmedMessage,
+        avatarInitials: initials || "G",
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp(),
+      });
+      setCommentName("");
+      setCommentText("");
+    } catch {
+      setCommentError("Could not post comment. Please try again.");
+    } finally {
+      setIsSubmittingComment(false);
+    }
   };
 
   return (
@@ -468,11 +512,28 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2c67ed] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(44,103,237,0.3)] transition-all hover:bg-[#3c84f6]"
+                  disabled={isSubmittingComment}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2c67ed] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(44,103,237,0.3)] transition-all hover:bg-[#3c84f6] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Submit a Comment</span>
+                  {isSubmittingComment ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Submit a Comment</span>
+                    </>
+                  )}
                 </button>
+
+                {commentError && (
+                  <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-red-600">
+                    <AlertCircle className="h-4 w-4" />
+                    {commentError}
+                  </p>
+                )}
               </form>
             </div>
 
