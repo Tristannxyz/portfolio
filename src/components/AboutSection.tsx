@@ -1,9 +1,12 @@
-import { useState } from "react";
 import {
   ArrowRight,
+  Code2,
+  Database,
   FileText,
-  GraduationCap,
+  LayoutTemplate,
   Sparkles,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
 import {
   educationList,
@@ -11,8 +14,24 @@ import {
   portfolioItems,
   skillCategories,
 } from "../data/content";
+import { HeroPortraitReveal } from "./HeroPortraitReveal";
 import { SkillBadgeIcon } from "./SkillBadgeIcon";
 import { TopographicCanvas } from "./TopographicCanvas";
+
+const categoryIcons: Record<string, LucideIcon> = {
+  languages: Code2,
+  databases: Database,
+  frontend: LayoutTemplate,
+  tools: Wrench,
+  other: Sparkles,
+};
+
+const educationTimeline = [
+  { year: "2024", label: "Year 1", state: "done" },
+  { year: "2025", label: "Year 2", state: "done" },
+  { year: "2026", label: "Year 3 · now", state: "current" },
+  { year: "Next", label: "Graduate", state: "future" },
+] as const;
 
 interface AboutSectionProps {
   onSelectPortfolioTab: (tab: "projects" | "certificates" | "awards") => void;
@@ -24,7 +43,6 @@ interface AboutSectionProps {
  * and 3 interactive Glass Folder cards.
  */
 export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
-  const [heroMode, setHeroMode] = useState(false);
 
   const projectCount = portfolioItems.filter((i) => i.category === "projects").length;
   const certCount = portfolioItems.filter((i) => i.category === "certificates").length;
@@ -95,61 +113,13 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Center Column: Interactive Portrait Card with Easter Egg */}
+          {/* Center Column: Borderless Portrait with Mouse-Following Spider-Man Spotlight */}
           <div className="order-1 lg:order-2 lg:col-span-4 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setHeroMode((prev) => !prev)}
-              title="Click to toggle developer mode"
-              className="group relative flex h-[340px] sm:h-[390px] w-[270px] sm:w-[310px] cursor-pointer items-end justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#0f172a] via-[#07071a] to-[#030712] px-2 pt-4 pb-0 transition-all duration-300 hover:border-[#2c67ed]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2c67ed]"
-            >
-              {/* Ambient glow */}
-              <div
-                aria-hidden="true"
-                className={`absolute top-10 h-44 w-44 rounded-full blur-[60px] transition-colors duration-500 ${
-                  heroMode ? "bg-[#ec4899]/35" : "bg-[#2c67ed]/30"
-                }`}
-              />
-
-              {personalInfo.portraitUrl ? (
-                <img
-                  src={
-                    heroMode && personalInfo.altPortraitUrl
-                      ? personalInfo.altPortraitUrl
-                      : personalInfo.portraitUrl
-                  }
-                  alt={personalInfo.name}
-                  className={`relative z-10 h-full w-auto object-contain object-bottom transition-all duration-500 group-hover:scale-105 ${
-                    heroMode ? "drop-shadow-[0_0_24px_rgba(236,72,153,0.45)]" : "drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
-                  }`}
-                />
-              ) : (
-                <div className="relative z-10 flex flex-col items-center justify-center pb-8 text-center">
-                  <div
-                    className={`mb-4 flex h-28 w-28 items-center justify-center rounded-full border-2 text-3xl font-bold tracking-wider transition-all duration-300 animate-hint-pulse ${
-                      heroMode
-                        ? "border-[#ec4899] bg-[#ec4899]/15 text-[#f0f0ff]"
-                        : "border-[#2c67ed] bg-[#2c67ed]/15 text-[#f0f0ff]"
-                    }`}
-                  >
-                    {heroMode ? "</>" : "TM"}
-                  </div>
-                  <span className="text-sm font-semibold text-[#f0f0ff]">
-                    {heroMode ? "Builder Mode Active" : personalInfo.shortName}
-                  </span>
-                  <span className="mt-1 inline-flex items-center gap-1 text-xs text-[#c0c0dc]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#3c84f6]" />
-                    Tap to switch vibe
-                  </span>
-                </div>
-              )}
-
-              {/* Bottom fade */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#030712] to-transparent"
-              />
-            </button>
+            <HeroPortraitReveal
+              baseSrc={personalInfo.aboutPortraitUrl || personalInfo.portraitUrl}
+              suitSrc="/images/about-spiderman.png"
+              alt={personalInfo.name}
+            />
           </div>
 
           {/* Right Column: Bio & View Projects */}
@@ -172,31 +142,64 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
 
         {/* Education & Technical Skills Bento Grid */}
         <div className="mt-20 space-y-5">
-          {/* Top Full-Width Education Banner (Frosted Glass) */}
+          {/* Top Full-Width Education Banner */}
           {educationList.map((edu) => (
             <div
               key={edu.id}
-              className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.08] via-white/[0.04] to-white/[0.02] p-6 sm:p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors hover:border-white/25"
+              className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-2xl border border-white/10 bg-[#0b0f1e]/95 p-6 sm:p-7 transition-colors hover:border-white/20"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-[#3c84f6] backdrop-blur-sm">
-                  <GraduationCap className="h-5 w-5" />
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-white/20 shadow-md">
+                  <img
+                    src="/images/lspu-logo.jpg"
+                    alt="Laguna State Polytechnic University logo"
+                    className="h-full w-full rounded-full object-cover"
+                  />
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#3c84f6]/30 bg-[#2c67ed]/20 px-3 py-0.5 text-[11px] font-semibold text-[#60a5fa]">
-                      {edu.period}
-                    </span>
-                    <span className="rounded-full border border-emerald-400/25 bg-emerald-500/15 px-3 py-0.5 text-[11px] font-semibold text-[#34d399]">
-                      {edu.status}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#f0f0ff]">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-xl sm:text-2xl font-bold leading-tight text-[#f0f0ff]">
                     {edu.institution}
                   </h3>
-                  <p className="text-sm font-medium text-[#3c84f6]">
+                  <p className="mt-1 text-sm font-medium text-[#3c84f6]">
                     {edu.degree}
                   </p>
+
+                  {/* Year Progress Timeline */}
+                  <ol
+                    aria-label="Academic progress"
+                    className="relative mt-6 grid max-w-sm grid-cols-4"
+                  >
+                    {/* Connector track */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[12.5%] right-[12.5%] top-[9px] h-px bg-white/15"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[12.5%] top-[9px] h-px w-1/2 bg-[#3c84f6]"
+                    />
+                    {educationTimeline.map((step) => (
+                      <li
+                        key={step.year}
+                        aria-current={step.state === "current" ? "step" : undefined}
+                        className="relative flex flex-col items-center text-center"
+                      >
+                        {step.state === "current" ? (
+                          <span className="relative z-10 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#ef4444] shadow-[0_0_0_6px_rgba(239,68,68,0.18)]" />
+                        ) : step.state === "done" ? (
+                          <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-[#3c84f6] bg-[#0b1020]" />
+                        ) : (
+                          <span className="relative z-10 h-[18px] w-[18px] rounded-full border-2 border-dashed border-white/50 bg-[#0b1020]" />
+                        )}
+                        <span className="mt-3 text-xs sm:text-sm font-bold text-[#f0f0ff]">
+                          {step.year}
+                        </span>
+                        <span className="text-[10px] sm:text-xs text-[#c0c0dc]/70">
+                          {step.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
 
@@ -208,7 +211,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
                   {edu.focusAreas.map((area) => (
                     <span
                       key={area}
-                      className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-[#c0c0dc] backdrop-blur-sm"
+                      className="rounded-lg border border-white/10 bg-[#12182b]/90 px-3 py-1.5 text-xs font-medium text-[#c0c0dc]"
                     >
                       {area}
                     </span>
@@ -218,7 +221,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
             </div>
           ))}
 
-          {/* Technical Skills Asymmetric Bento Rows (Frosted Glass) */}
+          {/* Technical Skills Asymmetric Bento Rows */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {skillCategories.map((category) => {
               const colSpanClass =
@@ -227,20 +230,25 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
                   : category.id === "databases" || category.id === "frontend"
                     ? "lg:col-span-4"
                     : "lg:col-span-12";
+              const CategoryIcon = categoryIcons[category.id] ?? Sparkles;
 
               return (
                 <div
                   key={category.id}
-                  className={`${colSpanClass} rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.08] via-white/[0.04] to-white/[0.02] p-5 sm:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors hover:border-white/25`}
+                  className={`${colSpanClass} rounded-2xl border border-white/10 bg-[#0b0f1e]/95 p-5 sm:p-6 transition-colors hover:border-white/20`}
                 >
-                  <div className="mb-4 flex items-center gap-2.5">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: category.accent }}
-                    />
-                    <h4 className="text-sm sm:text-base font-bold text-[#f0f0ff]">
-                      {category.title}
-                    </h4>
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#111833] text-[#3c84f6]">
+                        <CategoryIcon className="h-4 w-4" />
+                      </div>
+                      <h4 className="text-sm sm:text-base font-bold text-[#f0f0ff]">
+                        {category.title}
+                      </h4>
+                    </div>
+                    <span className="shrink-0 text-[11px] sm:text-xs text-[#c0c0dc]/60">
+                      {category.skills.length} skills
+                    </span>
                   </div>
 
                   <div className="flex flex-wrap gap-2.5">
@@ -249,7 +257,7 @@ export function AboutSection({ onSelectPortfolioTab }: AboutSectionProps) {
                       return (
                         <span
                           key={skill}
-                          className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.06] px-3 py-2 text-xs sm:text-[13px] font-medium text-[#f0f0ff] backdrop-blur-sm transition-colors hover:border-[#3c84f6]/50 hover:bg-white/[0.12]"
+                          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#12182b]/90 px-3 py-2 text-xs sm:text-[13px] font-medium text-[#f0f0ff] transition-colors hover:border-[#2c67ed]/50 hover:bg-[#17203a]"
                         >
                           {category.id !== "other" && icon}
                           <span>{skill}</span>

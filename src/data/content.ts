@@ -71,6 +71,7 @@ export const personalInfo = {
   cvUrl: "/Tristan_John_Mabiscay_CV.pdf",
   /** Optional portrait image paths inside /public/images/ */
   portraitUrl: "/images/portrait.png",
+  aboutPortraitUrl: "/images/about-portrait.png",
   altPortraitUrl: "",
   copyright: "© 2026 Tristan John B. Mabiscay. All Rights Reserved.",
 };
@@ -120,7 +121,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "tools",
-    title: "Tools and technologies",
+    title: "Tools & technologies",
     accent: "#ec4899",
     skills: [
       "VS Code",
