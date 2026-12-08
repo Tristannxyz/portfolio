@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  AlertCircle,
   CheckCircle2,
   ExternalLink,
+  Loader2,
   Mail,
   MessageCircle,
   MessageSquare,
@@ -84,7 +86,9 @@ export function ContactSection() {
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [contactSent, setContactSent] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   // Guestbook state
   const [comments, setComments] = useState<GuestbookComment[]>(() => {
@@ -124,25 +128,71 @@ export function ContactSection() {
     }
   }, [comments]);
 
-  const handleContactSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
       return;
     }
 
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${contactName.trim()}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`
-    );
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    setContactError(null);
+    setContactSent(false);
 
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
-    setContactSent(true);
-    setContactName("");
-    setContactEmail("");
-    setContactMessage("");
-    setTimeout(() => setContactSent(false), 4500);
+    if (!accessKey) {
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${contactName.trim()}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`
+      );
+      window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+      setContactSent(true);
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+      setTimeout(() => setContactSent(false), 4500);
+      return;
+    }
+
+    setIsSending(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          subject: `Portfolio Inquiry from ${contactName.trim()}`,
+          message: contactMessage.trim(),
+        }),
+      });
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to send message.");
+      }
+
+      setContactSent(true);
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+      setTimeout(() => setContactSent(false), 5000);
+    } catch (err) {
+      setContactError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleCommentSubmit = (e: FormEvent) => {
@@ -243,16 +293,35 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2c67ed] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(44,103,237,0.3)] transition-all hover:bg-[#3c84f6]"
+                  disabled={isSending}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2c67ed] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(44,103,237,0.3)] transition-all hover:bg-[#3c84f6] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Send message</span>
+                  {isSending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send message</span>
+                    </>
+                  )}
                 </button>
 
                 {contactSent && (
                   <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600">
                     <CheckCircle2 className="h-4 w-4" />
-                    Opening your email client to send the message!
+                    {import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+                      ? "Message sent! I'll get back to you soon."
+                      : "Opening your email client to send the message!"}
+                  </p>
+                )}
+
+                {contactError && (
+                  <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-red-600">
+                    <AlertCircle className="h-4 w-4" />
+                    {contactError}
                   </p>
                 )}
               </form>
