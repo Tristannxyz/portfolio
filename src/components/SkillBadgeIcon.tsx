@@ -311,6 +311,41 @@ export function SkillBadgeIcon({ skill }: SkillBadgeIconProps) {
         </span>
       );
 
+    case "Pandas":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+          <rect x="6" y="3" width="2.6" height="5.5" rx="0.6" fill="#FFFFFF" />
+          <rect x="6" y="10" width="2.6" height="2.4" rx="0.6" fill="#FFCA00" />
+          <rect x="6" y="13.8" width="2.6" height="7.2" rx="0.6" fill="#FFFFFF" />
+          <rect x="10.7" y="6.5" width="2.6" height="11" rx="0.6" fill="#FFFFFF" />
+          <rect x="15.4" y="3" width="2.6" height="7.2" rx="0.6" fill="#FFFFFF" />
+          <rect x="15.4" y="11.6" width="2.6" height="2.4" rx="0.6" fill="#E70488" />
+          <rect x="15.4" y="15.5" width="2.6" height="5.5" rx="0.6" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case "Power BI":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+          <rect x="14.5" y="3" width="5.5" height="18" rx="1.2" fill="#C88A00" />
+          <rect x="9.25" y="7.5" width="5.5" height="13.5" rx="1.2" fill="#E6AD10" />
+          <rect x="4" y="12" width="5.5" height="9" rx="1.2" fill="#F2C811" />
+        </svg>
+      );
+
+    case "Plotly.js":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#3F4F75" />
+          <circle cx="7.5" cy="7.5" r="1.4" fill="#FFFFFF" />
+          <circle cx="12" cy="7.5" r="1.4" fill="#FFFFFF" />
+          <circle cx="16.5" cy="7.5" r="1.4" fill="#636EFA" />
+          <rect x="6.3" y="13.5" width="2.4" height="4.5" rx="1.2" fill="#FFFFFF" />
+          <rect x="10.8" y="10.8" width="2.4" height="7.2" rx="1.2" fill="#00CC96" />
+          <rect x="15.3" y="12.2" width="2.4" height="5.8" rx="1.2" fill="#EF553B" />
+        </svg>
+      );
+
     default:
       return null;
   }

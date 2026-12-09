@@ -30,6 +30,7 @@ Personal developer portfolio for **Tristan John B. Mabiscay** — 3rd-year **BS 
 | :--- | :--- | :--- | :--- |
 | **NoteGuard** | Real-time Philippine Peso banknote authenticity classifier & denomination detector using 2D Discrete Wavelet Transform (DWT), RGB colorimetry, and Random Forest (`90.52%` accuracy, `90.60%` F1-score). | Python, Flask, scikit-learn, HTML, CSS, JavaScript | [Tristannxyz/BankNote](https://github.com/Tristannxyz/BankNote.git) |
 | **RestInPills** | Desktop pharmacy POS & inventory management system featuring role-based access control, expiry/stock alerts, and scikit-learn demand & revenue forecasting. | Python, Tkinter, MySQL, scikit-learn, HTML, CSS, JavaScript | [Tristannxyz/Pharmacy_Store](https://github.com/Tristannxyz/Pharmacy_Store.git) |
+| **RetailPulse** | End-to-end BI & analytics project on 10,194 Superstore records featuring a Python star-schema pipeline, 4-page Power BI report, and interactive Plotly.js/Streamlit web dashboard. | Python, Pandas, Power BI, HTML, CSS, JavaScript, Plotly.js | — |
 
 ---
 

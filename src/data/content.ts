@@ -183,6 +183,17 @@ export const portfolioItems: PortfolioItem[] = [
     accentGradient: "from-[#059669] via-[#10b981] to-[#2c67ed]",
   },
   {
+    id: "proj-retailpulse",
+    title: "RetailPulse — Retail Sales & Business Intelligence Dashboard",
+    category: "projects",
+    description:
+      "An end-to-end data analytics and BI project built on the Sample Superstore dataset (10,194 transaction records across 2023–2026). Engineered a Python data cleaning and star-schema pipeline, built a 4-page Power BI executive report, and developed an interactive multi-page web dashboard using HTML, CSS, JavaScript, and Plotly.js (plus a Streamlit version) to uncover profit erosion from >30% discounting, regional return disparities, and seasonal revenue trends.",
+    tags: ["Python", "Pandas", "Power BI", "HTML", "CSS", "JavaScript", "Plotly.js"],
+    year: "2026",
+    imageUrl: "/images/retailpulse.jpg",
+    accentGradient: "from-[#0f172a] via-[#1d4ed8] to-[#10b981]",
+  },
+  {
     id: "cert-data-analytics",
     title: "IT Specialist: Data Analytics — Certiport & Pearson",
     category: "certificates",
